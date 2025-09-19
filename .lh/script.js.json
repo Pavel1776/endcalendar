@@ -1,0 +1,38 @@
+{
+    "sourceFile": "script.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 5,
+            "patches": [
+                {
+                    "date": 1758215154800,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1758215200463,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,9 +11,9 @@\n   \"Подъём в 5:00\",\n   \"Ложиться в 21:30\",\n   \"Не спать после обеда\",\n   \"Anki учить слова на немецком 30 мин\",\n-  \"30 дней без игр и без кофе\"\n+  \"30 дней без игр и без сладкого\"\n ];\n \n // Генерация ID на основе названия\n function generateId(title) {\n"
+                },
+                {
+                    "date": 1758252581363,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -11,9 +11,10 @@\n   \"Подъём в 5:00\",\n   \"Ложиться в 21:30\",\n   \"Не спать после обеда\",\n   \"Anki учить слова на немецком 30 мин\",\n-  \"30 дней без игр и без сладкого\"\n+  \"30 дней без игр и без сладкого\",\n+  \"слушать 30 мин в день\"\n ];\n \n // Генерация ID на основе названия\n function generateId(title) {\n"
+                },
+                {
+                    "date": 1758252599831,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -12,9 +12,9 @@\n   \"Ложиться в 21:30\",\n   \"Не спать после обеда\",\n   \"Anki учить слова на немецком 30 мин\",\n   \"30 дней без игр и без сладкого\",\n-  \"слушать 30 мин в день\"\n+  \"слушать 30 мин в день Немецкий\"\n ];\n \n // Генерация ID на основе названия\n function generateId(title) {\n"
+                },
+                {
+                    "date": 1758252674976,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,9 +10,9 @@\n const habits = [\n   \"Подъём в 5:00\",\n   \"Ложиться в 21:30\",\n   \"Не спать после обеда\",\n-  \"Anki учить слова на немецком 30 мин\",\n+  \"Anki учить слова 30 мин\",\n   \"30 дней без игр и без сладкого\",\n   \"слушать 30 мин в день Немецкий\"\n ];\n \n"
+                },
+                {
+                    "date": 1758252720014,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -12,9 +12,9 @@\n   \"Ложиться в 21:30\",\n   \"Не спать после обеда\",\n   \"Anki учить слова 30 мин\",\n   \"30 дней без игр и без сладкого\",\n-  \"слушать 30 мин в день Немецкий\"\n+  \"слушать 30 мин  Немецкий\"\n ];\n \n // Генерация ID на основе названия\n function generateId(title) {\n"
+                }
+            ],
+            "date": 1758215154800,
+            "name": "Commit-0",
+            "content": "const monthNames = [\n  \"Январь\",\"Февраль\",\"Март\",\"Апрель\",\"Май\",\"Июнь\",\n  \"Июль\",\"Август\",\"Сентябрь\",\"Октябрь\",\"Ноябрь\",\"Декабрь\"\n];\n\nlet currentYear = new Date().getFullYear();\nlet currentMonth = new Date().getMonth();\n\n// Список привычек\nconst habits = [\n  \"Подъём в 5:00\",\n  \"Ложиться в 21:30\",\n  \"Не спать после обеда\",\n  \"Anki учить слова на немецком 30 мин\",\n  \"30 дней без игр и без кофе\"\n];\n\n// Генерация ID на основе названия\nfunction generateId(title) {\n  return title.toLowerCase().replace(/\\s+/g, \"_\");\n}\n\n// Рендер одного календаря привычки\nfunction renderCalendar(title) {\n  const container = document.getElementById(\"calendars\");\n\n  const calendarWrapper = document.createElement(\"div\");\n  calendarWrapper.classList.add(\"calendar\");\n\n  const h2 = document.createElement(\"h2\");\n  h2.textContent = title;\n  calendarWrapper.appendChild(h2);\n\n  const grid = document.createElement(\"div\");\n  grid.classList.add(\"calendar-grid\");\n  calendarWrapper.appendChild(grid);\n\n  container.appendChild(calendarWrapper);\n\n  const storageKey = generateId(title);\n  let dayStatus = JSON.parse(localStorage.getItem(storageKey)) || {};\n\n  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();\n\n  for (let i = 1; i <= daysInMonth; i++) {\n    const day = document.createElement(\"div\");\n    day.classList.add(\"day\");\n    day.textContent = i;\n\n    const key = `${currentYear}-${currentMonth}-${i}`;\n\n    if (dayStatus[key] === \"success\") day.classList.add(\"success\");\n    if (dayStatus[key] === \"fail\") day.classList.add(\"fail\");\n\n    day.addEventListener(\"click\", () => {\n      if (day.classList.contains(\"success\")) {\n        day.classList.remove(\"success\");\n        day.classList.add(\"fail\");\n        dayStatus[key] = \"fail\";\n      } else if (day.classList.contains(\"fail\")) {\n        day.classList.remove(\"fail\");\n        delete dayStatus[key];\n      } else {\n        day.classList.add(\"success\");\n        dayStatus[key] = \"success\";\n      }\n\n      localStorage.setItem(storageKey, JSON.stringify(dayStatus));\n    });\n\n    grid.appendChild(day);\n  }\n}\n\n// Рендер всех календарей\nfunction renderAllCalendars() {\n  document.getElementById(\"monthLabel\").textContent =\n    `${monthNames[currentMonth]} ${currentYear}`;\n\n  // очищаем контейнер перед рендером\n  document.getElementById(\"calendars\").innerHTML = \"\";\n\n  habits.forEach(title => renderCalendar(title));\n}\n\n// Навигация по месяцам\ndocument.getElementById(\"prevBtn\").addEventListener(\"click\", () => {\n  currentMonth--;\n  if (currentMonth < 0) {\n    currentMonth = 11;\n    currentYear--;\n  }\n  renderAllCalendars();\n});\n\ndocument.getElementById(\"nextBtn\").addEventListener(\"click\", () => {\n  currentMonth++;\n  if (currentMonth > 11) {\n    currentMonth = 0;\n    currentYear++;\n  }\n  renderAllCalendars();\n});\n\n// Первый рендер\nrenderAllCalendars();\n"
+        }
+    ]
+}
